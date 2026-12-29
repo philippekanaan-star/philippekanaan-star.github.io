@@ -225,6 +225,9 @@
   .price-card .price{ display:flex; align-items:baseline; gap:10px; margin:16px 0 4px; }
   .price-card .amount{ font-family:'Space Grotesk',sans-serif; font-size:46px; font-weight:700; color:var(--ink); line-height:1; }
   .price-card .unit{ font-size:13.5px; color:var(--sub); }
+  .price-card .tranches{ list-style:none; margin:18px 0 0; padding:0; border-top:1px solid var(--line); }
+  .price-card .tranches li{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:11px 0; border-bottom:1px solid var(--line); font-size:15px; color:var(--ink); }
+  .price-card .tranches b{ font-family:'Space Grotesk',sans-serif; font-size:18px; white-space:nowrap; }
   .enterprise-card p.enterprise-copy{ font-size:15px; color:var(--sub); line-height:1.6; margin-top:16px; }
   .enterprise-card p.enterprise-copy a{ color:var(--orange-deep); font-weight:600; }
   @media(max-width:900px){ .plans.plans-2{ grid-template-columns:1fr; } }
@@ -714,13 +717,18 @@
 <section class="block" id="offres">
   <div class="wrap">
     <div class="kicker on-light">Offres</div>
-    <h2 class="head">Un seul tarif, publié.</h2>
+    <h2 class="head">Un tarif simple, publié.</h2>
     <p class="lede">Un accès à tout le produit, sans restriction.</p>
     <div class="plans plans-1">
       <div class="plan hi price-card">
         <span class="tag">Tarif standard</span>
         <div class="price"><span class="amount">1&nbsp;€</span><span class="unit">HT / compte suivi / mois</span></div>
-        <p>Vous payez les comptes que marsā suit dans votre portefeuille, et rien d'autre&nbsp;: les utilisateurs sont illimités. Unification, score de santé, recommandations, connecteurs et journal de conformité, sans version limitée ni engagement de durée.</p>
+        <ul class="tranches">
+          <li><span>Vos 1&nbsp;000 premiers comptes</span><b>1&nbsp;€</b></li>
+          <li><span>Les 2&nbsp;000 suivants</span><b>0,70&nbsp;€</b></li>
+          <li><span>Tous les autres</span><b>0,50&nbsp;€</b></li>
+        </ul>
+        <p>Un compte suivi, c'est un de vos clients que marsā surveille. Utilisateurs illimités, tout le produit inclus, sans minimum ni engagement de durée.</p>
       </div>
     </div>
     <div class="plans-foot">
@@ -757,7 +765,7 @@
       </details>
       <details>
         <summary>Combien d'utilisateurs puis-je avoir ? <span class="plus">+</span></summary>
-        <p>Autant que vous voulez : les utilisateurs sont illimités et n'entrent pas dans le prix. Seul le nombre de comptes suivis compte, à 1 € par compte et par mois. Le détail complet, avec un exemple chiffré, est sur la <a href="offres.html">page Offres</a>.</p>
+        <p>Autant que vous voulez : les utilisateurs sont illimités et n'entrent pas dans le prix. Vous payez 1&nbsp;€ par mois et par compte suivi, et moins au-delà de 1&nbsp;000 comptes. Le détail, avec des exemples chiffrés, est sur la <a href="offres.html">page Offres</a>.</p>
       </details>
       <details>
         <summary>Quels outils savez-vous lire ? <span class="plus">+</span></summary>

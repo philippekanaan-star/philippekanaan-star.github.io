@@ -254,7 +254,7 @@ input[type=range]:focus-visible::-moz-range-thumb{outline:3px solid var(--bleu-n
     </div>
 
     <div class="champ" id="bloc-arr">
-      <div class="ligne"><label for="arr">ARR annuel</label><span class="valeur" id="v-arr"></span></div>
+      <div class="ligne"><label for="arr">ARR des comptes suivis</label><span class="valeur" id="v-arr"></span></div>
       <input type="range" id="arr" min="500000" max="100000000" step="100000" value="3000000">
       <p class="aide" id="aide-arr"></p>
     </div>
@@ -314,7 +314,7 @@ input[type=range]:focus-visible::-moz-range-thumb{outline:3px solid var(--bleu-n
 <div class="note">
   <p><strong>Comment lire ce calcul.</strong> marsā repère les comptes qui décrochent avant que la fenêtre de préavis ne se referme, explique pourquoi, et prépare l'action. Le revenu récupéré dépend donc de deux choses : la qualité de la détection, et la réaction de votre équipe.</p>
   <p>Ce curseur est une hypothèse de travail, pas un engagement. Ajustez-le à votre réalité.</p>
-  <p>Le coût, lui, est exact&nbsp;: 1 € par compte suivi et par mois, utilisateurs illimités. Sans engagement de durée.</p>
+  <p>Le coût, lui, est exact&nbsp;: chaque mois, 1&nbsp;€ HT par compte pour les 1&nbsp;000 premiers comptes suivis, 0,70&nbsp;€ pour les 2&nbsp;000 suivants, 0,50&nbsp;€ pour tous les autres. Utilisateurs illimités, sans minimum ni engagement de durée.</p>
 </div>
 
 <div class="cta-bas">
@@ -340,9 +340,17 @@ input[type=range]:focus-visible::-moz-range-thumb{outline:3px solid var(--bleu-n
     return Math.round(n)+' €';
   };
 
-  var TARIF_COMPTE=1;
+  // barème par tranches : [nombre de comptes dans la tranche, prix mensuel par compte]
+  var TRANCHES=[[1000,1],[2000,0.7],[Infinity,0.5]];
+  function tarif(comptes){
+    var reste=comptes,total=0,calcul=[];
+    TRANCHES.forEach(function(t){
+      var n=Math.min(reste,t[0]);
+      if(n>0){total+=n*t[1];calcul.push(n.toLocaleString('fr-FR')+' × '+t[1].toLocaleString('fr-FR',{minimumFractionDigits:t[1]<1?2:0})+' €');reste-=n;}
+    });
+    return {mois:total,calcul:calcul.join(' + ')};
+  }
   var modeArr=true;
-
 
   function bascule(versArr){
     modeArr=versArr;
@@ -370,7 +378,8 @@ input[type=range]:focus-visible::-moz-range-thumb{outline:3px solid var(--bleu-n
     var perdu=arr*churn;
     var gain=perdu*evitePct;
 
-    var abo=TARIF_COMPTE*comptes*12;
+    var prix=tarif(comptes);
+    var abo=prix.mois*12;
     var coutAn1=abo;
 
     var roi=coutAn1>0?gain/coutAn1:0;
@@ -380,11 +389,11 @@ input[type=range]:focus-visible::-moz-range-thumb{outline:3px solid var(--bleu-n
     $('v-comptes').textContent=comptes.toLocaleString('fr-FR');
     $('v-arr').textContent=euroCourt(arr);
     $('v-arpu').textContent=euro(modeArr?arpu:+$('arpu').value)+' /mois';
-    $('aide-arr').textContent='Soit environ '+euro(arpu)+' par compte et par mois.';
+    $('aide-arr').textContent='Soit environ '+euro(arpu)+' par compte et par mois. Ne comptez que les clients suivis dans marsā.';
     $('aide-arpu').textContent='Soit un ARR d’environ '+euroCourt(arr)+'.';
     $('v-churn').textContent=(+$('churn').value).toLocaleString('fr-FR')+' %';
     $('v-evite').textContent=$('evite').value+' %';
-    $('aide-comptes').textContent='1 € par compte suivi et par mois, utilisateurs illimités. Soit '+euro(comptes*TARIF_COMPTE)+' par mois pour votre portefeuille.';
+    $('aide-comptes').textContent='Prix de marsā : '+prix.calcul+' = '+euro(prix.mois)+' HT par mois, utilisateurs illimités.';
 
     // résultat
     $('r-gain').textContent=euroCourt(gain);

@@ -15,13 +15,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Offres — marsā</title>
-<meta name="description" content="Un seul tarif, publié. 1 € par compte suivi et par mois. Utilisateurs illimités.">
+<meta name="description" content="1 € par compte suivi et par mois, moins cher au-delà de 1 000 comptes. Utilisateurs illimités, sans minimum ni engagement.">
 <link rel="canonical" href="https://www.joinmarsa.com/offres.html">
 <link rel="alternate" hreflang="fr" href="https://www.joinmarsa.com/offres.html">
 <link rel="alternate" hreflang="en" href="https://www.joinmarsa.com/offres-en.html">
 <link rel="alternate" hreflang="x-default" href="https://www.joinmarsa.com/offres.html">
 <meta property="og:title" content="Offres — marsā">
-<meta property="og:description" content="Un seul tarif, publié. 1 € par compte suivi et par mois. Utilisateurs illimités.">
+<meta property="og:description" content="1 € par compte suivi et par mois, moins cher au-delà de 1 000 comptes. Utilisateurs illimités, sans minimum ni engagement.">
 <meta property="og:image" content="https://www.joinmarsa.com/img/og-offres.png">
 <meta property="og:url" content="https://www.joinmarsa.com/offres.html">
 <meta property="og:type" content="website">
@@ -59,12 +59,28 @@ h1,h2,h3,.chiffre{font-family:'Space Grotesk','Inter',sans-serif;letter-spacing:
 .entete p{font-size:18px;color:var(--gris);margin-top:16px;max-width:56ch}
 
 /* le prix */
-.prix{background:var(--bleu);color:var(--creme);margin-top:40px;padding:40px 36px;display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:center}
-.prix .montant{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(50px,9vw,76px);line-height:1;letter-spacing:-.03em;white-space:nowrap}
-.prix .unite{font-size:16px;opacity:.85;margin-top:8px}
-.prix ul{list-style:none;font-size:16px;line-height:1.9}
-.prix li::before{content:"— ";opacity:.6}
-@media(max-width:720px){.prix{grid-template-columns:1fr;gap:22px;padding:30px 24px}}
+.prix{background:var(--bleu);color:var(--creme);margin-top:40px;padding:40px 36px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:center}
+.prix .montant{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(56px,9vw,84px);line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.prix .unite{font-size:18px;font-weight:600;margin-top:10px}
+.prix .def{font-size:15px;opacity:.88;margin-top:8px}
+.tranches{list-style:none}
+.tranches li{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:15px 0;border-bottom:1px solid rgba(245,241,231,.28);font-size:17px}
+.tranches li:last-child{border-bottom:0}
+.tranches b{font-family:'Space Grotesk',sans-serif;font-size:27px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.garanties{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:0 24px;margin-top:22px;font-size:15.5px;font-weight:600}
+.garanties li{border-top:3px solid var(--gain);padding-top:11px}
+@media(max-width:720px){.prix{grid-template-columns:1fr;gap:22px;padding:30px 24px}.tranches li{font-size:16px}.garanties{grid-template-columns:1fr 1fr;gap:18px 20px}}
+
+/* exemples */
+.exemples{width:100%;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums}
+.exemples th{text-align:left;font-size:13.5px;font-weight:600;color:var(--gris);padding:0 16px 10px 0;border-bottom:2px solid var(--creme-ombre)}
+.exemples td{padding:14px 16px 14px 0;border-bottom:1px solid var(--creme-ombre);vertical-align:baseline}
+.exemples td:first-child{font-weight:600;white-space:nowrap}
+.exemples td:nth-child(2){color:var(--gris)}
+.exemples th:last-child,.exemples td:last-child{text-align:right;padding-right:0;white-space:nowrap}
+.exemples td:last-child{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px}
+.exemples .n{white-space:nowrap}
+@media(max-width:720px){.exemples{font-size:14.5px}.exemples td,.exemples th{padding-right:10px}.exemples td:last-child{font-size:17px}}
 
 /* rappel et lien vers le calculateur */
 .section{padding:56px 0 0}
@@ -100,7 +116,7 @@ h1,h2,h3,.chiffre{font-family:'Space Grotesk','Inter',sans-serif;letter-spacing:
 footer{padding:34px 0 56px;font-size:13.5px;color:var(--gris);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
 footer a{opacity:.85}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"marsā","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://www.joinmarsa.com/","offers":{"@type":"Offer","priceCurrency":"EUR","price":"1","url":"https://www.joinmarsa.com/offres.html","priceSpecification":{"@type":"UnitPriceSpecification","price":"1","priceCurrency":"EUR","unitText":"par compte suivi et par mois"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"marsā","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://www.joinmarsa.com/","offers":{"@type":"Offer","priceCurrency":"EUR","price":"1","url":"https://www.joinmarsa.com/offres.html","priceSpecification":[{"@type":"UnitPriceSpecification","price":"1.00","priceCurrency":"EUR","valueAddedTaxIncluded":false,"unitText":"par compte suivi et par mois","eligibleQuantity":{"@type":"QuantitativeValue","minValue":1,"maxValue":1000}},{"@type":"UnitPriceSpecification","price":"0.70","priceCurrency":"EUR","valueAddedTaxIncluded":false,"unitText":"par compte suivi et par mois","eligibleQuantity":{"@type":"QuantitativeValue","minValue":1001,"maxValue":3000}},{"@type":"UnitPriceSpecification","price":"0.50","priceCurrency":"EUR","valueAddedTaxIncluded":false,"unitText":"par compte suivi et par mois","eligibleQuantity":{"@type":"QuantitativeValue","minValue":3001}}]}}</script>
 </head>
 <body>
 
@@ -123,21 +139,41 @@ footer a{opacity:.85}
 <div class="enveloppe">
 
   <header class="entete">
-    <h1>Un seul tarif, publié.</h1>
-    <p>Pas de devis, pas de grille cachée, pas de version limitée. Une seule formule, la même pour tout le monde.</p>
+    <h1>Un tarif simple, publié.</h1>
+    <p>Vous payez 1&nbsp;€ par mois pour chaque client suivi dans marsā. Au-delà de 1&nbsp;000 comptes, le prix baisse. Pas de devis, pas de version limitée.</p>
   </header>
 
   <section class="prix">
     <div>
       <div class="montant">1 €</div>
-      <div class="unite">par compte suivi et par mois</div>
+      <div class="unite">HT par compte suivi et par mois</div>
+      <p class="def">Un compte suivi, c'est un de vos clients que marsā surveille.</p>
     </div>
-    <ul>
-      <li>Utilisateurs illimités, sans surcoût</li>
-      <li>Vous payez les comptes que marsā suit, et rien d'autre</li>
-      <li>Tout le produit, sans version limitée</li>
-      <li>Sans engagement de durée</li>
+    <ul class="tranches">
+      <li><span>Vos 1&nbsp;000 premiers comptes</span><b>1&nbsp;€</b></li>
+      <li><span>Les 2&nbsp;000 suivants</span><b>0,70&nbsp;€</b></li>
+      <li><span>Tous les autres</span><b>0,50&nbsp;€</b></li>
     </ul>
+  </section>
+  <ul class="garanties">
+    <li>Utilisateurs illimités</li>
+    <li>Aucun minimum</li>
+    <li>Tout le produit inclus</li>
+    <li>Sans engagement de durée</li>
+  </ul>
+
+  <section class="section">
+    <h2>Ce que vous payez</h2>
+    <p class="intro">Le prix réduit s'applique aux comptes au-delà du seuil. Celui des comptes précédents ne change pas.</p>
+    <table class="exemples">
+      <thead><tr><th>Comptes suivis</th><th>Calcul</th><th>Par mois, HT</th></tr></thead>
+      <tbody>
+        <tr><td>200</td><td><span class="n">200 × 1 €</span></td><td>200&nbsp;€</td></tr>
+        <tr><td>600</td><td><span class="n">600 × 1 €</span></td><td>600&nbsp;€</td></tr>
+        <tr><td>2&nbsp;000</td><td><span class="n">1 000 × 1 €</span> + <span class="n">1 000 × 0,70 €</span></td><td>1&nbsp;700&nbsp;€</td></tr>
+        <tr><td>5&nbsp;000</td><td><span class="n">1 000 × 1 €</span> + <span class="n">2 000 × 0,70 €</span> + <span class="n">2 000 × 0,50 €</span></td><td>3&nbsp;400&nbsp;€</td></tr>
+      </tbody>
+    </table>
   </section>
 
   <section class="section">
@@ -167,12 +203,12 @@ footer a{opacity:.85}
 
     <details>
       <summary>Qu'appelez-vous un « compte suivi »&nbsp;?</summary>
-      <p>Un client de votre portefeuille que marsā score et surveille.</p>
+      <p>Un de vos clients, que marsā score et surveille. Si vous mettez 600 clients dans marsā, vous avez 600 comptes suivis.</p>
     </details>
 
     <details>
       <summary>Combien d'utilisateurs puis-je avoir&nbsp;?</summary>
-      <p>Autant que vous voulez. Le prix dépend du nombre de comptes suivis, pas du nombre de personnes dans votre équipe. Un portefeuille de 1&nbsp;200 comptes coûte 1&nbsp;200 € par mois, qu'il soit suivi par deux personnes ou par dix.</p>
+      <p>Autant que vous voulez. Le prix dépend du nombre de comptes suivis, pas du nombre de personnes dans votre équipe. Un portefeuille de 800 comptes coûte 800&nbsp;€ par mois, qu'il soit suivi par deux personnes ou par dix.</p>
     </details>
 
     <details>

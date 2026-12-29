@@ -225,6 +225,9 @@
   .price-card .price{ display:flex; align-items:baseline; gap:10px; margin:16px 0 4px; }
   .price-card .amount{ font-family:'Space Grotesk',sans-serif; font-size:46px; font-weight:700; color:var(--ink); line-height:1; }
   .price-card .unit{ font-size:13.5px; color:var(--sub); }
+  .price-card .tranches{ list-style:none; margin:18px 0 0; padding:0; border-top:1px solid var(--line); }
+  .price-card .tranches li{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:11px 0; border-bottom:1px solid var(--line); font-size:15px; color:var(--ink); }
+  .price-card .tranches b{ font-family:'Space Grotesk',sans-serif; font-size:18px; white-space:nowrap; }
   .enterprise-card p.enterprise-copy{ font-size:15px; color:var(--sub); line-height:1.6; margin-top:16px; }
   .enterprise-card p.enterprise-copy a{ color:var(--orange-deep); font-weight:600; }
   @media(max-width:900px){ .plans.plans-2{ grid-template-columns:1fr; } }
@@ -713,13 +716,18 @@
 <section class="block" id="offres">
   <div class="wrap">
     <div class="kicker on-light">Plans</div>
-    <h2 class="head">One published price.</h2>
+    <h2 class="head">Simple, published pricing.</h2>
     <p class="lede">Full access to the product, with nothing held back.</p>
     <div class="plans plans-1">
       <div class="plan hi price-card">
         <span class="tag">Standard rate</span>
         <div class="price"><span class="amount">€1</span><span class="unit">per tracked account / month</span></div>
-        <p>You pay for the accounts marsā tracks in your portfolio, and nothing else: users are unlimited. Unification, health score, recommendations, connectors and compliance log, with no limited version and no commitment period.</p>
+        <ul class="tranches">
+          <li><span>Your first 1,000 accounts</span><b>€1</b></li>
+          <li><span>The next 2,000</span><b>€0.70</b></li>
+          <li><span>Every account after that</span><b>€0.50</b></li>
+        </ul>
+        <p>A tracked account is one of your customers, monitored by marsā. Unlimited users, full product included, no minimum and no commitment period.</p>
       </div>
     </div>
     <div class="plans-foot">
@@ -756,7 +764,7 @@
       </details>
       <details>
         <summary>How many users can I have? <span class="plus">+</span></summary>
-        <p>As many as you like: users are unlimited and do not enter the price. Only the number of tracked accounts counts, at €1 per account per month. Full details, with a worked example, are on the <a href="offres-en.html">Pricing page</a>.</p>
+        <p>As many as you like: users are unlimited and do not enter the price. You pay €1 per tracked account per month, and less beyond 1,000 accounts. Full details, with worked examples, are on the <a href="offres-en.html">Pricing page</a>.</p>
       </details>
       <details>
         <summary>Which tools can you read? <span class="plus">+</span></summary>

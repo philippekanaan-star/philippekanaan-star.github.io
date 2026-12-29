@@ -254,7 +254,7 @@ input[type=range]:focus-visible::-moz-range-thumb{outline:3px solid var(--bleu-n
     </div>
 
     <div class="champ" id="bloc-arr">
-      <div class="ligne"><label for="arr">Annual ARR</label><span class="valeur" id="v-arr"></span></div>
+      <div class="ligne"><label for="arr">ARR of tracked accounts</label><span class="valeur" id="v-arr"></span></div>
       <input type="range" id="arr" min="500000" max="100000000" step="100000" value="3000000">
       <p class="aide" id="aide-arr"></p>
     </div>
@@ -314,7 +314,7 @@ input[type=range]:focus-visible::-moz-range-thumb{outline:3px solid var(--bleu-n
 <div class="note">
   <p><strong>How to read this calculation.</strong> marsā flags accounts that are slipping away before the notice window closes, explains why, and prepares the action. The revenue recovered therefore depends on two things: the quality of the detection, and how your team responds.</p>
   <p>This slider is a working hypothesis, not a commitment. Adjust it to match your reality.</p>
-  <p>The cost, on the other hand, is exact: €1 per tracked account per month, unlimited users. No commitment period.</p>
+  <p>The cost, on the other hand, is exact: each month, €1 per account for the first 1,000 tracked accounts, €0.70 for the next 2,000, €0.50 for every account after that, excl. VAT. Unlimited users, no minimum, no commitment period.</p>
 </div>
 
 <div class="cta-bas">
@@ -340,9 +340,17 @@ input[type=range]:focus-visible::-moz-range-thumb{outline:3px solid var(--bleu-n
     return '€'+Math.round(n);
   };
 
-  var TARIF_COMPTE=1;
+  // barème par tranches : [nombre de comptes dans la tranche, prix mensuel par compte]
+  var TRANCHES=[[1000,1],[2000,0.7],[Infinity,0.5]];
+  function tarif(comptes){
+    var reste=comptes,total=0,calcul=[];
+    TRANCHES.forEach(function(t){
+      var n=Math.min(reste,t[0]);
+      if(n>0){total+=n*t[1];calcul.push(n.toLocaleString('en-US')+' × '+'€'+t[1].toLocaleString('en-US',{minimumFractionDigits:t[1]<1?2:0}));reste-=n;}
+    });
+    return {mois:total,calcul:calcul.join(' + ')};
+  }
   var modeArr=true;
-
 
   function bascule(versArr){
     modeArr=versArr;
@@ -370,7 +378,8 @@ input[type=range]:focus-visible::-moz-range-thumb{outline:3px solid var(--bleu-n
     var perdu=arr*churn;
     var gain=perdu*evitePct;
 
-    var abo=TARIF_COMPTE*comptes*12;
+    var prix=tarif(comptes);
+    var abo=prix.mois*12;
     var coutAn1=abo;
 
     var roi=coutAn1>0?gain/coutAn1:0;
@@ -380,11 +389,11 @@ input[type=range]:focus-visible::-moz-range-thumb{outline:3px solid var(--bleu-n
     $('v-comptes').textContent=comptes.toLocaleString('en-US');
     $('v-arr').textContent=euroCourt(arr);
     $('v-arpu').textContent=euro(modeArr?arpu:+$('arpu').value)+' /mo';
-    $('aide-arr').textContent='That’s about '+euro(arpu)+' per account per month.';
+    $('aide-arr').textContent='That’s about '+euro(arpu)+' per account per month. Only count the customers tracked in marsā.';
     $('aide-arpu').textContent='That’s an ARR of about '+euroCourt(arr)+'.';
     $('v-churn').textContent=(+$('churn').value).toLocaleString('en-US')+'%';
     $('v-evite').textContent=$('evite').value+'%';
-    $('aide-comptes').textContent='€1 per tracked account per month, unlimited users. That is '+euro(comptes*TARIF_COMPTE)+' per month for your portfolio.';
+    $('aide-comptes').textContent='marsā price: '+prix.calcul+' = '+euro(prix.mois)+' per month excl. VAT, unlimited users.';
 
     // result
     $('r-gain').textContent=euroCourt(gain);
