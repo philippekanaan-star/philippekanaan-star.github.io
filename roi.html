@@ -245,6 +245,7 @@ input[type=range]:focus-visible::-moz-range-thumb{outline:3px solid var(--bleu-n
     <div class="champ">
       <div class="ligne"><label for="comptes">Comptes clients suivis</label><span class="valeur" id="v-comptes"></span></div>
       <input type="range" id="comptes" min="50" max="20000" step="10" value="600">
+      <p class="aide" id="aide-comptes"></p>
     </div>
 
     <div class="bascule" role="group" aria-label="Mode de saisie du revenu">
@@ -278,11 +279,6 @@ input[type=range]:focus-visible::-moz-range-thumb{outline:3px solid var(--bleu-n
       <p class="aide">Part de votre churn total transformée en churn évité. Une faillite client reste inévitable&nbsp;: ce pourcentage en tient déjà compte.</p>
     </div>
 
-    <div class="champ">
-      <div class="ligne"><label for="licences">Utilisateurs marsā</label><span class="valeur" id="v-licences"></span></div>
-      <input type="range" id="licences" min="1" max="40" step="1" value="2">
-      <p class="aide" id="aide-licences"></p>
-    </div>
   </section>
 
   <aside class="resultat">
@@ -318,7 +314,7 @@ input[type=range]:focus-visible::-moz-range-thumb{outline:3px solid var(--bleu-n
 <div class="note">
   <p><strong>Comment lire ce calcul.</strong> marsā repère les comptes qui décrochent avant que la fenêtre de préavis ne se referme, explique pourquoi, et prépare l'action. Le revenu récupéré dépend donc de deux choses : la qualité de la détection, et la réaction de votre équipe.</p>
   <p>Ce curseur est une hypothèse de travail, pas un engagement. Ajustez-le à votre réalité.</p>
-  <p>Le coût, lui, est exact : 490 € par licence et par mois. Une licence, c’est un utilisateur et 500 comptes suivis&nbsp;; vous en prenez autant qu’il en faut pour couvrir les deux. Sans engagement de durée.</p>
+  <p>Le coût, lui, est exact&nbsp;: 1 € par compte suivi et par mois, utilisateurs illimités. Sans engagement de durée.</p>
 </div>
 
 <div class="cta-bas">
@@ -344,18 +340,9 @@ input[type=range]:focus-visible::-moz-range-thumb{outline:3px solid var(--bleu-n
     return Math.round(n)+' €';
   };
 
-  var TARIF_LICENCE=490, COMPTES_PAR_LICENCE=500;
+  var TARIF_COMPTE=1;
   var modeArr=true;
 
-  function licencesMin(comptes){
-    return Math.max(1,Math.ceil(comptes/COMPTES_PAR_LICENCE));
-  }
-
-  function ajusteLicences(){
-    var min=licencesMin(+$('comptes').value);
-    $('licences').min=min;
-    if(+$('licences').value<min){$('licences').value=min}
-  }
 
   function bascule(versArr){
     modeArr=versArr;
@@ -379,13 +366,11 @@ input[type=range]:focus-visible::-moz-range-thumb{outline:3px solid var(--bleu-n
     var arpu = arr/12/comptes;
     var churn=(+$('churn').value)/100;
     var evitePct=(+$('evite').value)/100;
-    var licences=+$('licences').value;
 
     var perdu=arr*churn;
     var gain=perdu*evitePct;
 
-    var licencesFacturees=Math.max(licences,licencesMin(comptes));
-    var abo=TARIF_LICENCE*licencesFacturees*12;
+    var abo=TARIF_COMPTE*comptes*12;
     var coutAn1=abo;
 
     var roi=coutAn1>0?gain/coutAn1:0;
@@ -399,9 +384,7 @@ input[type=range]:focus-visible::-moz-range-thumb{outline:3px solid var(--bleu-n
     $('aide-arpu').textContent='Soit un ARR d’environ '+euroCourt(arr)+'.';
     $('v-churn').textContent=(+$('churn').value).toLocaleString('fr-FR')+' %';
     $('v-evite').textContent=$('evite').value+' %';
-    $('v-licences').textContent=licences+(licences>1?' utilisateurs':' utilisateur');
-    var minLic=licencesMin(comptes);
-    $('aide-licences').textContent='490 € par licence et par mois. Une licence, c’est un utilisateur et 500 comptes suivis. Avec '+comptes.toLocaleString('fr-FR')+' comptes suivis, il vous faut au moins '+minLic+(minLic>1?' licences':' licence')+', vous pouvez en prendre plus, jamais moins.';
+    $('aide-comptes').textContent='1 € par compte suivi et par mois, utilisateurs illimités. Soit '+euro(comptes*TARIF_COMPTE)+' par mois pour votre portefeuille.';
 
     // résultat
     $('r-gain').textContent=euroCourt(gain);
@@ -428,13 +411,12 @@ input[type=range]:focus-visible::-moz-range-thumb{outline:3px solid var(--bleu-n
     $('d-total').textContent=euro(coutAn1);
   }
 
-  ['arr','arpu','churn','evite','licences'].forEach(function(id){
+  ['arr','arpu','churn','evite'].forEach(function(id){
     $(id).addEventListener('input',calcule);
   });
-  $('comptes').addEventListener('input',function(){ajusteLicences();calcule();});
+  $('comptes').addEventListener('input',calcule);
   $('mode-arr').addEventListener('click',function(){bascule(true)});
   $('mode-arpu').addEventListener('click',function(){bascule(false)});
-  ajusteLicences();
   calcule();
 })();
 </script>

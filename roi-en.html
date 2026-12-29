@@ -245,6 +245,7 @@ input[type=range]:focus-visible::-moz-range-thumb{outline:3px solid var(--bleu-n
     <div class="champ">
       <div class="ligne"><label for="comptes">Customer accounts tracked</label><span class="valeur" id="v-comptes"></span></div>
       <input type="range" id="comptes" min="50" max="20000" step="10" value="600">
+      <p class="aide" id="aide-comptes"></p>
     </div>
 
     <div class="bascule" role="group" aria-label="Revenue input mode">
@@ -278,11 +279,6 @@ input[type=range]:focus-visible::-moz-range-thumb{outline:3px solid var(--bleu-n
       <p class="aide">Share of your total churn turned into avoided churn. Some churn stays unavoidable (a customer going out of business, for instance). This percentage already accounts for that.</p>
     </div>
 
-    <div class="champ">
-      <div class="ligne"><label for="licences">marsā users</label><span class="valeur" id="v-licences"></span></div>
-      <input type="range" id="licences" min="1" max="40" step="1" value="2">
-      <p class="aide" id="aide-licences"></p>
-    </div>
   </section>
 
   <aside class="resultat">
@@ -318,7 +314,7 @@ input[type=range]:focus-visible::-moz-range-thumb{outline:3px solid var(--bleu-n
 <div class="note">
   <p><strong>How to read this calculation.</strong> marsā flags accounts that are slipping away before the notice window closes, explains why, and prepares the action. The revenue recovered therefore depends on two things: the quality of the detection, and how your team responds.</p>
   <p>This slider is a working hypothesis, not a commitment. Adjust it to match your reality.</p>
-  <p>The cost, on the other hand, is exact: €490 per license per month. One license is one user and 500 tracked accounts. Take as many as you need to cover both. No commitment period.</p>
+  <p>The cost, on the other hand, is exact: €1 per tracked account per month, unlimited users. No commitment period.</p>
 </div>
 
 <div class="cta-bas">
@@ -344,18 +340,9 @@ input[type=range]:focus-visible::-moz-range-thumb{outline:3px solid var(--bleu-n
     return '€'+Math.round(n);
   };
 
-  var TARIF_LICENCE=490, COMPTES_PAR_LICENCE=500;
+  var TARIF_COMPTE=1;
   var modeArr=true;
 
-  function licencesMin(comptes){
-    return Math.max(1,Math.ceil(comptes/COMPTES_PAR_LICENCE));
-  }
-
-  function ajusteLicences(){
-    var min=licencesMin(+$('comptes').value);
-    $('licences').min=min;
-    if(+$('licences').value<min){$('licences').value=min}
-  }
 
   function bascule(versArr){
     modeArr=versArr;
@@ -379,13 +366,11 @@ input[type=range]:focus-visible::-moz-range-thumb{outline:3px solid var(--bleu-n
     var arpu = arr/12/comptes;
     var churn=(+$('churn').value)/100;
     var evitePct=(+$('evite').value)/100;
-    var licences=+$('licences').value;
 
     var perdu=arr*churn;
     var gain=perdu*evitePct;
 
-    var licencesFacturees=Math.max(licences,licencesMin(comptes));
-    var abo=TARIF_LICENCE*licencesFacturees*12;
+    var abo=TARIF_COMPTE*comptes*12;
     var coutAn1=abo;
 
     var roi=coutAn1>0?gain/coutAn1:0;
@@ -399,9 +384,7 @@ input[type=range]:focus-visible::-moz-range-thumb{outline:3px solid var(--bleu-n
     $('aide-arpu').textContent='That’s an ARR of about '+euroCourt(arr)+'.';
     $('v-churn').textContent=(+$('churn').value).toLocaleString('en-US')+'%';
     $('v-evite').textContent=$('evite').value+'%';
-    $('v-licences').textContent=licences+(licences>1?' users':' user');
-    var minLic=licencesMin(comptes);
-    $('aide-licences').textContent='€490 per license per month. One license is one user and 500 tracked accounts. With '+comptes.toLocaleString('en-US')+' tracked accounts, you need at least '+minLic+(minLic>1?' licenses':' license')+', you can add more, never fewer.';
+    $('aide-comptes').textContent='€1 per tracked account per month, unlimited users. That is '+euro(comptes*TARIF_COMPTE)+' per month for your portfolio.';
 
     // result
     $('r-gain').textContent=euroCourt(gain);
@@ -428,13 +411,12 @@ input[type=range]:focus-visible::-moz-range-thumb{outline:3px solid var(--bleu-n
     $('d-total').textContent=euro(coutAn1);
   }
 
-  ['arr','arpu','churn','evite','licences'].forEach(function(id){
+  ['arr','arpu','churn','evite'].forEach(function(id){
     $(id).addEventListener('input',calcule);
   });
-  $('comptes').addEventListener('input',function(){ajusteLicences();calcule();});
+  $('comptes').addEventListener('input',calcule);
   $('mode-arr').addEventListener('click',function(){bascule(true)});
   $('mode-arpu').addEventListener('click',function(){bascule(false)});
-  ajusteLicences();
   calcule();
 })();
 </script>
