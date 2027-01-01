@@ -314,7 +314,7 @@ input[type=range]:focus-visible::-moz-range-thumb{outline:3px solid var(--bleu-n
 <div class="note">
   <p><strong>Comment lire ce calcul.</strong> marsā repère les comptes qui décrochent avant que la fenêtre de préavis ne se referme, explique pourquoi, et prépare l'action. Le revenu récupéré dépend donc de deux choses : la qualité de la détection, et la réaction de votre équipe.</p>
   <p>Ce curseur est une hypothèse de travail, pas un engagement. Ajustez-le à votre réalité.</p>
-  <p>Le coût, lui, est exact&nbsp;: chaque mois, 1&nbsp;€ HT par compte pour les 1&nbsp;000 premiers comptes suivis, 0,70&nbsp;€ pour les 2&nbsp;000 suivants, 0,50&nbsp;€ pour tous les autres. Utilisateurs illimités, sans minimum ni engagement de durée.</p>
+  <p>Le coût, lui, est exact&nbsp;: chaque mois, 1&nbsp;€ HT par compte pour les 1&nbsp;000 premiers comptes suivis, 0,90&nbsp;€ pour les 2&nbsp;000 suivants, 0,80&nbsp;€ pour les 2&nbsp;000 d'après, 0,60&nbsp;€ pour tous les autres. Utilisateurs illimités, sans minimum ni engagement de durée.</p>
 </div>
 
 <div class="cta-bas">
@@ -341,7 +341,7 @@ input[type=range]:focus-visible::-moz-range-thumb{outline:3px solid var(--bleu-n
   };
 
   // barème par tranches : [nombre de comptes dans la tranche, prix mensuel par compte]
-  var TRANCHES=[[1000,1],[2000,0.7],[Infinity,0.5]];
+  var TRANCHES=[[1000,1],[2000,0.9],[2000,0.8],[Infinity,0.6]];
   function tarif(comptes){
     var reste=comptes,total=0,calcul=[];
     TRANCHES.forEach(function(t){

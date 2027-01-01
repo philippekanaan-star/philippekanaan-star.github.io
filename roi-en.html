@@ -314,7 +314,7 @@ input[type=range]:focus-visible::-moz-range-thumb{outline:3px solid var(--bleu-n
 <div class="note">
   <p><strong>How to read this calculation.</strong> marsā flags accounts that are slipping away before the notice window closes, explains why, and prepares the action. The revenue recovered therefore depends on two things: the quality of the detection, and how your team responds.</p>
   <p>This slider is a working hypothesis, not a commitment. Adjust it to match your reality.</p>
-  <p>The cost, on the other hand, is exact: each month, €1 per account for the first 1,000 tracked accounts, €0.70 for the next 2,000, €0.50 for every account after that, excl. VAT. Unlimited users, no minimum, no commitment period.</p>
+  <p>The cost, on the other hand, is exact: each month, €1 per account for the first 1,000 tracked accounts, €0.90 for the next 2,000, €0.80 for the 2,000 after that, €0.60 for every account after that, excl. VAT. Unlimited users, no minimum, no commitment period.</p>
 </div>
 
 <div class="cta-bas">
@@ -341,7 +341,7 @@ input[type=range]:focus-visible::-moz-range-thumb{outline:3px solid var(--bleu-n
   };
 
   // barème par tranches : [nombre de comptes dans la tranche, prix mensuel par compte]
-  var TRANCHES=[[1000,1],[2000,0.7],[Infinity,0.5]];
+  var TRANCHES=[[1000,1],[2000,0.9],[2000,0.8],[Infinity,0.6]];
   function tarif(comptes){
     var reste=comptes,total=0,calcul=[];
     TRANCHES.forEach(function(t){

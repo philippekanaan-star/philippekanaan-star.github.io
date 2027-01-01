@@ -6,7 +6,7 @@ Points à retenir :
 
 - Le score de santé suit une règle déterministe, auditable ligne à ligne. L'intelligence artificielle résume et rédige, elle n'attribue pas la note.
 - Aucune action n'atteint un client sans validation humaine.
-- Tarif public : 490 € par licence et par mois. Une licence, c'est un utilisateur et 500 comptes suivis.
+- Tarif public, HT, par compte suivi et par mois : 1 € pour les 1 000 premiers comptes, 0,90 € pour les 2 000 suivants, 0,80 € pour les 2 000 d'après, 0,60 € au-delà. Utilisateurs illimités, sans minimum ni engagement de durée.
 - Données de l'application stockées en Union européenne (Francfort). Aucune donnée client n'est utilisée pour entraîner un modèle.
 - Le site existe en français et en anglais. Le blog est publié en français uniquement.
 
