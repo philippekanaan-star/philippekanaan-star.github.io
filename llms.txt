@@ -1,10 +1,10 @@
 # marsā
 
-> Produit d'intelligence client pour les éditeurs de logiciels SaaS B2B. marsā réunit CRM, support, téléphonie et facturation, en tire un score de santé client déterministe et explicable, et indique à chaque Customer Success Manager la prochaine action à mener. Édité par Philippe Kanaan, basé à Marseille, France.
+> Produit d'intelligence client pour les éditeurs de logiciels SaaS B2B. marsā réunit CRM, support, téléphonie, usage du produit et facturation, en tire un score de santé client déterministe et explicable, et indique à chaque Customer Success Manager la prochaine action à mener. Édité par Philippe Kanaan, basé à Marseille, France.
 
 Points à retenir :
 
-- Le score de santé suit une règle déterministe, auditable ligne à ligne. L'intelligence artificielle résume et rédige, elle n'attribue pas la note.
+- Le score de santé compte cinq dimensions : usage du produit, voix du client, friction, relation, contrat. Il suit une règle déterministe, auditable ligne à ligne. L'intelligence artificielle résume et rédige, elle n'attribue pas la note.
 - Aucune action n'atteint un client sans validation humaine.
 - Tarif public, HT, par compte suivi et par mois : 1 € pour les 1 000 premiers comptes, 0,90 € pour les 2 000 suivants, 0,80 € pour les 2 000 d'après, 0,60 € au-delà. Utilisateurs illimités, sans minimum ni engagement de durée.
 - Données de l'application stockées en Union européenne (Francfort). Aucune donnée client n'est utilisée pour entraîner un modèle.
@@ -20,7 +20,7 @@ Points à retenir :
 
 ## Blog — guides sur le churn et la rétention en SaaS B2B
 
-- [Score de santé client : comment le calculer](https://www.joinmarsa.com/blog/score-de-sante-client.html) : les quatre dimensions, les pondérations, les seuils, les angles morts
+- [Score de santé client : comment le calculer](https://www.joinmarsa.com/blog/score-de-sante-client.html) : les cinq dimensions, les pondérations, les seuils, les angles morts
 - [Signaux de churn en SaaS B2B](https://www.joinmarsa.com/blog/signaux-de-churn-saas-b2b.html) : où chaque signal apparaît dans les outils, et comment distinguer le signal du bruit
 - [Décrochage silencieux](https://www.joinmarsa.com/blog/decrochage-silencieux.html) : mesurer le silence d'un compte par rapport à son rythme propre
 - [Le rétro-test d'un score de churn](https://www.joinmarsa.com/blog/retro-test-score-de-churn.html) : vérifier qu'un score fonctionne, et les trois façons de tricher sans le savoir

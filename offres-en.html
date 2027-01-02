@@ -26,114 +26,14 @@
 <meta property="og:url" content="https://www.joinmarsa.com/offres-en.html">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bleu:#2b6ce0; --bleu-nuit:#16336b; --creme:#f5f1e7; --creme-ombre:#e4ddcb;
-  --encre:#131f38; --gris:#5f6a80; --gain:#2f7d5c;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Inter',system-ui,sans-serif;background:var(--creme);color:var(--encre);line-height:1.55;font-size:16px}
-a{color:inherit}
-.enveloppe{max-width:1060px;margin:0 auto;padding:0 28px}
-h1,h2,h3,.chiffre{font-family:'Space Grotesk','Inter',sans-serif;letter-spacing:-.02em}
-
-/* nav bar */
-.nav{background:var(--bleu);color:var(--creme)}
-.nav .enveloppe{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:20px;padding-bottom:20px;flex-wrap:wrap}
-.marque{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:21px;letter-spacing:.22em;text-decoration:none}
-.nav-right{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
-.nav nav{display:flex;gap:26px;font-size:14.5px}
-.nav nav a{text-decoration:none;opacity:.85}
-.nav nav a:hover,.nav nav a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:4px}
-.lang{font-size:12.5px;color:rgba(245,241,231,.62)}
-.lang-current{color:var(--creme);font-weight:600}
-.lang-link{color:rgba(245,241,231,.62);text-decoration:none}
-.lang-link:hover{color:var(--creme)}
-
-/* header */
-.entete{padding:64px 0 12px}
-.entete h1{font-size:clamp(34px,5.2vw,50px);font-weight:700;line-height:1.06;max-width:16ch}
-.entete p{font-size:18px;color:var(--gris);margin-top:16px;max-width:56ch}
-
-/* le prix */
-.prix{background:var(--bleu);color:var(--creme);margin-top:40px;padding:40px 36px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:center}
-.prix .montant{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(56px,9vw,84px);line-height:1;letter-spacing:-.03em;white-space:nowrap}
-.prix .unite{font-size:18px;font-weight:600;margin-top:10px}
-.prix .def{font-size:15px;opacity:.88;margin-top:8px}
-.tranches{list-style:none}
-.tranches li{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:15px 0;border-bottom:1px solid rgba(245,241,231,.28);font-size:17px}
-.tranches li:last-child{border-bottom:0}
-.tranches b{font-family:'Space Grotesk',sans-serif;font-size:27px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
-.garanties{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:0 24px;margin-top:22px;font-size:15.5px;font-weight:600}
-.garanties li{border-top:3px solid var(--gain);padding-top:11px}
-@media(max-width:720px){.prix{grid-template-columns:1fr;gap:22px;padding:30px 24px}.tranches li{font-size:16px}.garanties{grid-template-columns:1fr 1fr;gap:18px 20px}}
-
-/* exemples */
-.exemples{width:100%;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums}
-.exemples th{text-align:left;font-size:13.5px;font-weight:600;color:var(--gris);padding:0 16px 10px 0;border-bottom:2px solid var(--creme-ombre)}
-.exemples td{padding:14px 16px 14px 0;border-bottom:1px solid var(--creme-ombre);vertical-align:baseline}
-.exemples td:first-child{font-weight:600;white-space:nowrap}
-.exemples td:nth-child(2){color:var(--gris)}
-.exemples th:last-child,.exemples td:last-child{text-align:right;padding-right:0;white-space:nowrap}
-.exemples td:last-child{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px}
-.exemples .n{white-space:nowrap}
-@media(max-width:720px){.exemples{font-size:14.5px}.exemples td,.exemples th{padding-right:10px}.exemples td:last-child{font-size:17px}}
-
-/* rappel et lien vers le calculateur */
-.section{padding:56px 0 0}
-.section h2{font-size:24px;font-weight:700;margin-bottom:8px}
-.section .intro{color:var(--gris);font-size:16px;margin-bottom:26px;max-width:62ch}
-
-.rappel{margin-top:22px;font-size:15px;color:var(--gris);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
-.lien-calc{display:inline-block;background:var(--encre);color:var(--creme);text-decoration:none;font-weight:600;font-size:15px;padding:13px 22px}
-.lien-calc:hover{background:var(--bleu-nuit)}
-
-/* included */
-.inclus{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;list-style:none;font-size:16px}
-@media(max-width:720px){.inclus{grid-template-columns:1fr}}
-.inclus li{padding:13px 0 13px 30px;border-bottom:1px solid var(--creme-ombre);position:relative}
-.inclus li::before{content:"";position:absolute;left:0;top:19px;width:14px;height:3px;background:var(--gain)}
-
-/* questions */
-.qr{border-top:1px solid var(--creme-ombre)}
-.qr details{border-bottom:1px solid var(--creme-ombre)}
-.qr summary{cursor:pointer;padding:17px 0;font-weight:600;font-size:16.5px;list-style:none;display:flex;justify-content:space-between;gap:16px}
-.qr summary::-webkit-details-marker{display:none}
-.qr summary::after{content:"+";color:var(--bleu);font-weight:700}
-.qr details[open] summary::after{content:"–"}
-.qr p{padding:0 0 18px;color:var(--gris);font-size:15.5px;max-width:74ch}
-
-/* call to action */
-.appel{background:var(--bleu-nuit);color:var(--creme);margin:64px 0 0;padding:52px 36px;text-align:center}
-.appel h2{font-size:clamp(24px,3.6vw,32px);font-weight:700;margin-bottom:12px}
-.appel p{opacity:.85;max-width:52ch;margin:0 auto 26px}
-.bouton{display:inline-block;background:var(--creme);color:var(--bleu-nuit);text-decoration:none;font-weight:700;font-size:16px;padding:15px 30px}
-.bouton:hover{background:#fff}
-
-footer{padding:34px 0 56px;font-size:13.5px;color:var(--gris);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
-footer a{opacity:.85}
-</style>
+<link rel="preload" href="figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="pages.css">
 </head>
 <body>
 
-<div class="nav">
-  <div class="enveloppe">
-    <a class="marque" href="index-en.html">marsā</a>
-    <div class="nav-right">
-      <nav>
-        <a href="index-en.html">Home</a>
-        <a href="offres-en.html" aria-current="page">Pricing</a>
-        <a href="roi-en.html">Calculator</a>
-        <a href="index-en.html#contact">Contact</a>
-      </nav>
-      <span class="lang"><a class="lang-link" href="offres.html">FR</a> · <span class="lang-current">EN</span></span>
-    </div>
-  </div>
-</div>
-
+<header class="top"><div class="w"><a class="logo" href="index-en.html"><img src="mark.png" alt="" width="28" height="28">marsā</a>
+<nav aria-label="Main navigation"><a href="index-en.html">Home</a><a href="index-en.html#fonctionnement">How it works</a><a href="offres-en.html" aria-current=page>Plans</a><a href="roi-en.html">ROI calculator</a><a href="about.html">About</a></nav>
+<span class="lang"><a href="offres.html" hreflang="fr">FR</a> <b>EN</b></span><a class="btn" href="index-en.html#contact">Request a demo</a><button class="mb" id="mb" aria-expanded="false" aria-label="Menu"><i></i></button></div></header>
 <div class="enveloppe">
 
   <header class="entete">
@@ -178,7 +78,7 @@ footer a{opacity:.85}
   <section class="section">
     <div class="rappel">
       <span>What it earns you back? The math is public.</span>
-      <a class="lien-calc" href="roi-en.html">Calculate what churn costs you →</a>
+      <a class="lien-calc" href="roi-en.html">Calculate what churn costs you</a>
     </div>
   </section>
 
@@ -234,12 +134,7 @@ footer a{opacity:.85}
   <a class="bouton" href="index-en.html#contact">Contact us</a>
 </div>
 
-<div class="enveloppe">
-  <footer>
-    <span>marsā · Marseille</span>
-    <span><a href="mailto:philippe@joinmarsa.com">philippe@joinmarsa.com</a> · <a href="index-en.html">Home</a> · <a href="roi-en.html">Calculator</a> · <a href="mentions-legales.html">Legal notice</a> · <a href="confidentialite.html">Privacy</a> · <a href="dpa.html">DPA</a> · <a href="about.html">About</a> · <a href="#" id="cookie-prefs">Cookie preferences</a></span>
-  </footer>
-</div>
+<footer><div class="w"><div><a class="logo" href="index-en.html#accueil"><img src="mark.png" alt="" width="28" height="28">marsā</a><p>AI customer intelligence that protects the recurring revenue of B2B SaaS companies. Built and hosted in Europe.</p></div><div><h4>Product</h4><a href="index-en.html#fonctionnement">How it works</a><a href="index-en.html#fiche-compte">The account view</a><a href="offres-en.html">Plans</a><a href="roi-en.html">ROI calculator</a></div><div><h4>Company</h4><a href="about.html">About</a><a href="index-en.html#contact">Contact us</a><a href="https://www.linkedin.com/company/joinmarsa">LinkedIn</a></div><div><h4>Legal</h4><a href="mentions-legales.html">Legal notice</a><a href="confidentialite.html">Privacy</a><a href="dpa.html">DPA</a><a href="#" id="cookie-prefs">Cookie preferences</a></div><p class="copy">© 2027 marsā. <a href="mailto:philippe@joinmarsa.com">philippe@joinmarsa.com</a></p></div></footer>
 
 <div id="cookie-banner" class="cookie-banner" hidden>
   <div class="cookie-banner-inner">
@@ -250,18 +145,6 @@ footer a{opacity:.85}
     </div>
   </div>
 </div>
-<style>
-.cookie-banner{position:fixed;left:0;right:0;bottom:0;z-index:1000;background:#14150f;color:#f5f1e7;padding:18px 24px;box-shadow:0 -8px 24px rgba(0,0,0,.18)}
-.cookie-banner-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.cookie-banner p{margin:0;font-size:13.5px;line-height:1.5;max-width:70ch;font-family:'Inter',system-ui,sans-serif}
-.cookie-banner-actions{display:flex;gap:10px;flex:none}
-.cookie-btn{font:inherit;font-size:13.5px;font-weight:600;padding:9px 18px;border-radius:3px;cursor:pointer;border:1px solid transparent;font-family:'Inter',system-ui,sans-serif}
-.cookie-btn-solid{background:#2b6ce0;color:#fff;border-color:#2b6ce0}
-.cookie-btn-solid:hover{background:#3d7ee8}
-.cookie-btn-ghost{background:transparent;color:#f5f1e7;border-color:rgba(245,241,231,.4)}
-.cookie-btn-ghost:hover{border-color:#f5f1e7}
-@media(max-width:600px){.cookie-banner-inner{flex-direction:column;align-items:stretch}.cookie-banner-actions{justify-content:flex-end}}
-</style>
 <script>
 (function(){
   var KEY='marsa_cookie_consent';
@@ -297,5 +180,6 @@ footer a{opacity:.85}
   });
 })();
 </script>
+<script>(function(){var t=document.querySelector('.top'),b=document.getElementById('mb');b.onclick=function(){b.setAttribute('aria-expanded',t.classList.toggle('open'))}})()</script>
 </body>
 </html>

@@ -26,221 +26,20 @@
 <meta property="og:url" content="https://www.joinmarsa.com/roi.html">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bleu:#2b6ce0;
-  --bleu-nuit:#16336b;
-  --bleu-profond:#1d4fa8;
-  --creme:#f5f1e7;
-  --creme-ombre:#e4ddcb;
-  --perte:#c2453a;
-  --gain:#2f7d5c;
-  --encre:#131f38;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{
-  font-family:'Inter',system-ui,sans-serif;
-  background:var(--creme);
-  color:var(--encre);
-  line-height:1.5;
-  font-size:16px;
-}
-
-/* ---------- bandeau ---------- */
-.bandeau{
-  background:var(--bleu);
-  color:var(--creme);
-  padding:22px 32px;
-  display:flex;
-  align-items:baseline;
-  gap:20px;
-  flex-wrap:wrap;
-}
-.marque{
-  font-family:'Space Grotesk','Inter',sans-serif;
-  font-weight:700;
-  font-size:22px;
-  letter-spacing:.22em;
-  color:inherit;
-  text-decoration:none;
-}
-.marque:hover{opacity:.85}
-.bandeau h1{font-size:14px;font-weight:400;opacity:.82;letter-spacing:.01em;margin:0;font-family:'Inter',system-ui,sans-serif;line-height:inherit}
-.bandeau p{font-size:14px;opacity:.82;letter-spacing:.01em}
-
-/* ---------- grille ---------- */
-.grille{
-  max-width:1180px;
-  margin:0 auto;
-  padding:44px 32px 72px;
-  display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,420px);
-  gap:56px;
-  align-items:start;
-}
-@media(max-width:900px){
-  .grille{grid-template-columns:1fr;gap:36px;padding:28px 20px 56px}
-  .bandeau{padding:18px 20px}
-}
-
-/* ---------- réglages ---------- */
-h2{
-  font-family:'Space Grotesk','Inter',sans-serif;
-  font-size:15px;
-  font-weight:600;
-  letter-spacing:.14em;
-  color:var(--bleu-profond);
-  margin-bottom:26px;
-  padding-bottom:10px;
-  border-bottom:2px solid var(--creme-ombre);
-}
-.champ{margin-bottom:30px}
-.ligne{
-  display:flex;
-  justify-content:space-between;
-  align-items:baseline;
-  gap:14px;
-  margin-bottom:9px;
-}
-.ligne label{font-size:15px;font-weight:500}
-.valeur{
-  font-variant-numeric:tabular-nums;
-  font-weight:700;
-  font-size:19px;
-  color:var(--bleu-profond);
-  white-space:nowrap;
-}
-.aide{font-size:13px;color:#5f6a80;margin-top:7px}
-
-input[type=range]{
-  -webkit-appearance:none;appearance:none;
-  width:100%;height:26px;background:transparent;cursor:grab;display:block;
-}
-input[type=range]:active{cursor:grabbing}
-input[type=range]::-webkit-slider-runnable-track{
-  height:5px;background:var(--creme-ombre);border-radius:0;
-}
-input[type=range]::-moz-range-track{height:5px;background:var(--creme-ombre)}
-input[type=range]::-webkit-slider-thumb{
-  -webkit-appearance:none;appearance:none;
-  width:20px;height:20px;margin-top:-8px;
-  background:var(--bleu);border:3px solid var(--creme);border-radius:50%;
-}
-input[type=range]::-moz-range-thumb{
-  width:20px;height:20px;
-  background:var(--bleu);border:3px solid var(--creme);border-radius:50%;
-}
-input[type=range]:focus-visible::-webkit-slider-thumb{outline:3px solid var(--bleu-nuit);outline-offset:2px}
-input[type=range]:focus-visible::-moz-range-thumb{outline:3px solid var(--bleu-nuit);outline-offset:2px}
-
-.bascule{display:flex;gap:0;margin-bottom:26px;border:2px solid var(--bleu);width:fit-content}
-.bascule button{
-  font:inherit;font-size:13.5px;font-weight:600;
-  padding:8px 17px;border:0;background:transparent;color:var(--bleu-profond);cursor:pointer;
-}
-.bascule button[aria-pressed=true]{background:var(--bleu);color:var(--creme)}
-
-/* ---------- résultat ---------- */
-.resultat{
-  background:var(--bleu);
-  color:var(--creme);
-  padding:36px 32px 32px;
-  position:sticky;top:24px;
-}
-@media(max-width:900px){.resultat{position:static}}
-.resultat .intitule{
-  font-size:13.5px;letter-spacing:.1em;opacity:.8;font-weight:500;
-}
-.chiffre{
-  font-family:'Space Grotesk','Inter',sans-serif;
-  font-weight:700;
-  font-size:clamp(40px,7vw,58px);
-  line-height:1.02;
-  letter-spacing:-.02em;
-  font-variant-numeric:tabular-nums;
-  margin:8px 0 4px;
-}
-.sous{font-size:14.5px;opacity:.85;margin-bottom:30px}
-
-.paire{display:flex;gap:14px;margin-bottom:30px}
-.paire>div{flex:1;border-top:2px solid rgba(245,241,231,.3);padding-top:13px}
-.paire .n{
-  font-family:'Space Grotesk','Inter',sans-serif;
-  font-weight:700;font-size:29px;font-variant-numeric:tabular-nums;line-height:1.1;
-}
-.paire .l{font-size:12.5px;opacity:.8;margin-top:3px}
-
-/* barre empilée */
-.barre{display:flex;height:44px;width:100%;overflow:hidden;margin-bottom:12px}
-.barre span{display:block;transition:width .18s ease}
-.s-garde{background:rgba(245,241,231,.24)}
-.s-gain{background:var(--gain)}
-.s-perte{background:var(--perte)}
-.legende{display:flex;flex-wrap:wrap;gap:16px;font-size:12.5px;opacity:.9}
-.legende i{display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px;font-style:normal}
-.i-garde{background:rgba(245,241,231,.24)}
-.i-gain{background:var(--gain)}
-.i-perte{background:var(--perte)}
-
-.detail{margin-top:30px;border-top:2px solid rgba(245,241,231,.3);padding-top:16px}
-.detail div{display:flex;justify-content:space-between;font-size:13.5px;padding:5px 0;gap:12px}
-.detail div span:last-child{font-variant-numeric:tabular-nums;font-weight:600}
-.detail .total{border-top:1px solid rgba(245,241,231,.3);margin-top:8px;padding-top:11px;font-weight:700}
-
-.note{
-  max-width:1180px;margin:0 auto;padding:0 32px 64px;
-  font-size:13.5px;color:#5f6a80;line-height:1.65;
-}
-.note strong{color:var(--encre)}
-.note p{max-width:68ch;margin-bottom:11px}
-@media(max-width:900px){.note{padding:0 20px 48px}}
-
-@media(prefers-reduced-motion:reduce){.barre span{transition:none}}
-
-/* ---------- appel à l'action bas de page ---------- */
-.cta-bas{
-  max-width:1180px;margin:0 auto;padding:0 32px 72px;
-  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;
-}
-.cta-bas p{font-size:16px;font-weight:500;max-width:44ch}
-.cta-bas .boutons{display:flex;gap:14px;flex-wrap:wrap}
-.cta-bas .btn{
-  font:inherit;font-weight:600;font-size:15px;
-  background:var(--bleu);color:var(--creme);
-  padding:14px 26px;text-decoration:none;display:inline-block;white-space:nowrap;
-}
-.cta-bas .btn:hover{background:var(--bleu-profond)}
-.cta-bas .btn.ghost{background:transparent;color:var(--encre);border:1px solid var(--creme-ombre)}
-.cta-bas .btn.ghost:hover{border-color:var(--bleu)}
-@media(max-width:900px){.cta-bas{padding:0 20px 56px}}
-
-/* ---------- pied de page ---------- */
-.pied-site{
-  max-width:1180px;margin:0 auto;padding:24px 32px 56px;
-  border-top:1px solid var(--creme-ombre);
-  font-size:13.5px;color:#5f6a80;
-  display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
-}
-.pied-site a{color:inherit;opacity:.85}
-.pied-site a:hover{opacity:1}
-@media(max-width:900px){.pied-site{padding:20px 20px 40px}}
-</style>
+<link rel="preload" href="figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="pages.css">
 </head>
 <body>
 
-<div class="bandeau">
-  <a class="marque" href="index.html">marsā</a>
-  <h1>Ce que le churn vous coûte, et ce qu'il vous en reste après.</h1>
-</div>
+<header class="top"><div class="w"><a class="logo" href="index.html"><img src="mark.png" alt="" width="28" height="28">marsā</a>
+<nav aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="index.html#fonctionnement">Fonctionnement</a><a href="offres.html">Offres</a><a href="roi.html" aria-current=page>Calculateur de ROI</a><a href="blog/index.html">Blog</a></nav>
+<span class="lang"><b>FR</b> <a href="roi-en.html" hreflang="en">EN</a></span><a class="btn" href="index.html#contact">Demander une démo</a><button class="mb" id="mb" aria-expanded="false" aria-label="Menu"><i></i></button></div></header>
+<div class="w tete"><h1>Ce que le churn vous coûte, et ce qu'il vous en reste après.</h1></div>
 
 <div class="grille">
 
   <section>
-    <h2>VOTRE SITUATION</h2>
+    <h2>Votre situation</h2>
 
     <div class="champ">
       <div class="ligne"><label for="comptes">Comptes clients suivis</label><span class="valeur" id="v-comptes"></span></div>
@@ -271,7 +70,7 @@ input[type=range]:focus-visible::-moz-range-thumb{outline:3px solid var(--bleu-n
       <p class="aide">Part de votre revenu récurrent perdue chaque année.</p>
     </div>
 
-    <h2 style="margin-top:44px">CE QUE marsā CHANGE</h2>
+    <h2 style="margin-top:44px">Ce que marsā change</h2>
 
     <div class="champ">
       <div class="ligne"><label for="evite">Ce que marsā vous aide à éviter</label><span class="valeur" id="v-evite"></span></div>
@@ -321,14 +120,11 @@ input[type=range]:focus-visible::-moz-range-thumb{outline:3px solid var(--bleu-n
   <p>Une question sur votre situation précise ? Trente minutes suffisent pour savoir si marsā vous servira.</p>
   <div class="boutons">
     <a class="btn ghost" href="offres.html">Voir le détail de l'offre</a>
-    <a class="btn" href="index.html#contact">Demander une démo →</a>
+    <a class="btn" href="index.html#contact">Demander une démo</a>
   </div>
 </div>
 
-<div class="pied-site">
-  <span>marsā · Marseille</span>
-  <span><a href="mailto:philippe@joinmarsa.com">philippe@joinmarsa.com</a> · <a href="blog/index.html">Blog</a> · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="dpa.html">DPA</a> · <a href="a-propos.html">À propos</a> · <a href="#" id="cookie-prefs">Gérer mes cookies</a></span>
-</div>
+<footer><div class="w"><div><a class="logo" href="index.html#accueil"><img src="mark.png" alt="" width="28" height="28">marsā</a><p>L'intelligence client IA qui protège le revenu récurrent des SaaS B2B. Conçu et hébergé en Europe.</p></div><div><h4>Produit</h4><a href="index.html#fonctionnement">Fonctionnement</a><a href="index.html#fiche-compte">La fiche compte</a><a href="offres.html">Offres</a><a href="roi.html">Calculateur de ROI</a><a href="blog/index.html">Blog</a></div><div><h4>Société</h4><a href="a-propos.html">À propos</a><a href="index.html#contact">Nous contacter</a><a href="https://www.linkedin.com/company/joinmarsa">LinkedIn</a></div><div><h4>Informations</h4><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="dpa.html">DPA</a><a href="#" id="cookie-prefs">Gérer mes cookies</a></div><p class="copy">© 2027 marsā. <a href="mailto:philippe@joinmarsa.com">philippe@joinmarsa.com</a></p></div></footer>
 
 <script>
 (function(){
@@ -438,18 +234,6 @@ input[type=range]:focus-visible::-moz-range-thumb{outline:3px solid var(--bleu-n
     </div>
   </div>
 </div>
-<style>
-.cookie-banner{position:fixed;left:0;right:0;bottom:0;z-index:1000;background:#14150f;color:#f5f1e7;padding:18px 24px;box-shadow:0 -8px 24px rgba(0,0,0,.18)}
-.cookie-banner-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.cookie-banner p{margin:0;font-size:13.5px;line-height:1.5;max-width:70ch;font-family:'Inter',system-ui,sans-serif}
-.cookie-banner-actions{display:flex;gap:10px;flex:none}
-.cookie-btn{font:inherit;font-size:13.5px;font-weight:600;padding:9px 18px;border-radius:3px;cursor:pointer;border:1px solid transparent;font-family:'Inter',system-ui,sans-serif}
-.cookie-btn-solid{background:#2b6ce0;color:#fff;border-color:#2b6ce0}
-.cookie-btn-solid:hover{background:#3d7ee8}
-.cookie-btn-ghost{background:transparent;color:#f5f1e7;border-color:rgba(245,241,231,.4)}
-.cookie-btn-ghost:hover{border-color:#f5f1e7}
-@media(max-width:600px){.cookie-banner-inner{flex-direction:column;align-items:stretch}.cookie-banner-actions{justify-content:flex-end}}
-</style>
 <script>
 (function(){
   var KEY='marsa_cookie_consent';
@@ -485,5 +269,6 @@ input[type=range]:focus-visible::-moz-range-thumb{outline:3px solid var(--bleu-n
   });
 })();
 </script>
+<script>(function(){var t=document.querySelector('.top'),b=document.getElementById('mb');b.onclick=function(){b.setAttribute('aria-expanded',t.classList.toggle('open'))}})()</script>
 </body>
 </html>
