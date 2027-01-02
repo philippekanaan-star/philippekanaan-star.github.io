@@ -51,100 +51,14 @@
 <link rel="canonical" href="https://www.joinmarsa.com/blog/[SLUG].html">
 <link rel="alternate" hreflang="fr" href="https://www.joinmarsa.com/blog/[SLUG].html">
 <link rel="alternate" hreflang="x-default" href="https://www.joinmarsa.com/blog/[SLUG].html">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bleu:#2b6ce0; --bleu-nuit:#16336b; --creme:#f5f1e7; --creme-ombre:#e4ddcb;
-  --encre:#131f38; --gris:#5f6a80; --gain:#2f7d5c;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Inter',system-ui,sans-serif;background:var(--creme);color:var(--encre);line-height:1.6;font-size:16px}
-a{color:inherit}
-.enveloppe{max-width:1060px;margin:0 auto;padding:0 28px}
-h1,h2,h3{font-family:'Space Grotesk','Inter',sans-serif;letter-spacing:-.02em}
-
-.nav{background:var(--bleu);color:var(--creme)}
-.nav .enveloppe{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:20px;padding-bottom:20px;flex-wrap:wrap}
-.marque{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:21px;letter-spacing:.22em;text-decoration:none}
-.nav-right{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
-.nav nav{display:flex;gap:26px;font-size:14.5px}
-.nav nav a{text-decoration:none;opacity:.85}
-.nav nav a:hover,.nav nav a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:4px}
-.lang{font-size:12.5px;color:rgba(245,241,231,.62)}
-.lang-current{color:var(--creme);font-weight:600}
-
-/* fil d'ariane */
-.ariane{padding:28px 0 0;font-size:13.5px;color:var(--gris)}
-.ariane a{text-decoration:none}
-.ariane a:hover{color:var(--bleu)}
-
-/* en-tête d'article */
-.entete{padding:22px 0 0;max-width:22ch}
-.entete{max-width:none}
-.entete h1{font-size:clamp(32px,4.6vw,46px);font-weight:700;line-height:1.08;max-width:22ch}
-.meta{margin-top:18px;font-size:13.5px;color:var(--gris);letter-spacing:.03em;text-transform:uppercase}
-.chapo{font-size:19px;color:var(--gris);margin-top:20px;max-width:64ch;line-height:1.55}
-
-/* corps */
-.corps{padding:10px 0 0;max-width:68ch}
-.corps h2{font-size:26px;font-weight:700;margin:48px 0 14px;line-height:1.2}
-.corps h3{font-size:19px;font-weight:700;margin:32px 0 10px}
-.corps p{margin:0 0 18px}
-.corps ul,.corps ol{margin:0 0 20px 22px}
-.corps li{margin-bottom:9px}
-.corps a{color:var(--bleu);text-decoration:underline;text-underline-offset:3px}
-.corps strong{font-weight:600}
-.corps blockquote{border-left:3px solid var(--bleu);padding:4px 0 4px 20px;margin:26px 0;font-size:18px;color:var(--gris)}
-
-/* encadré à retenir */
-.retenir{background:var(--bleu);color:var(--creme);padding:30px 32px;margin:40px 0}
-.retenir h2{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;margin:0 0 12px;text-transform:uppercase;letter-spacing:.06em}
-.retenir ul{list-style:none;margin:0;font-size:16.5px;line-height:1.75}
-.retenir li::before{content:"— ";opacity:.6}
-
-/* note de source */
-.source{border-top:1px solid var(--creme-ombre);margin-top:44px;padding-top:20px;font-size:14px;color:var(--gris);max-width:68ch}
-
-/* auteur */
-.auteur{border-top:1px solid var(--creme-ombre);margin-top:24px;padding-top:24px;font-size:15px;color:var(--gris);max-width:68ch}
-.auteur strong{color:var(--encre)}
-
-/* lire aussi */
-.aussi{padding:44px 0 0;max-width:68ch}
-.aussi h2{font-size:20px;font-weight:700;margin-bottom:14px}
-.aussi a{display:block;padding:14px 0;border-bottom:1px solid var(--creme-ombre);text-decoration:none;font-size:16.5px;font-weight:600}
-.aussi a:hover{color:var(--bleu)}
-
-.appel{background:var(--bleu-nuit);color:var(--creme);margin:64px 0 0;padding:52px 36px;text-align:center}
-.appel h2{font-size:clamp(24px,3.6vw,32px);font-weight:700;margin-bottom:12px}
-.appel p{opacity:.85;max-width:52ch;margin:0 auto 26px}
-.bouton{display:inline-block;background:var(--creme);color:var(--bleu-nuit);text-decoration:none;font-weight:700;font-size:16px;padding:15px 30px}
-.bouton:hover{background:#fff}
-
-footer{padding:34px 0 56px;font-size:13.5px;color:var(--gris);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
-footer a{opacity:.85}
-</style>
+<link rel="preload" href="../figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../pages.css">
 </head>
 <body>
 
-<div class="nav">
-  <div class="enveloppe">
-    <a class="marque" href="../index.html">marsā</a>
-    <div class="nav-right">
-      <nav>
-        <a href="../index.html">Accueil</a>
-        <a href="../offres.html">Offres</a>
-        <a href="../roi.html">Calculateur</a>
-        <a href="index.html" aria-current="page">Blog</a>
-        <a href="../index.html#contact">Contact</a>
-      </nav>
-      <span class="lang"><span class="lang-current">FR</span></span>
-    </div>
-  </div>
-</div>
-
+<header class="top"><div class="w"><a class="logo" href="../index.html"><img src="../mark.png" alt="" width="28" height="28">marsā</a>
+<nav aria-label="Navigation principale"><a href="../index.html">Accueil</a><a href="../index.html#fonctionnement">Fonctionnement</a><a href="../offres.html">Offres</a><a href="../roi.html">Calculateur de ROI</a><a href="../blog/index.html">Blog</a></nav>
+<span class="lang"></span><a class="btn" href="../index.html#contact">Demander une démo</a><button class="mb" id="mb" aria-expanded="false" aria-label="Menu"><i></i></button></div></header>
 <div class="enveloppe">
 
   <div class="ariane"><a href="../index.html">Accueil</a> · <a href="index.html">Blog</a></div>
@@ -195,12 +109,7 @@ footer a{opacity:.85}
   <a class="bouton" href="../index.html#contact">Nous contacter</a>
 </div>
 
-<div class="enveloppe">
-  <footer>
-    <span>marsā — Marseille</span>
-    <span><a href="mailto:philippe@joinmarsa.com">philippe@joinmarsa.com</a> · <a href="../index.html">Accueil</a> · <a href="index.html">Blog</a> · <a href="../roi.html">Calculateur</a> · <a href="../mentions-legales.html">Mentions légales</a> · <a href="../a-propos.html">À propos</a> · <a href="../confidentialite.html">Confidentialité</a></span>
-  </footer>
-</div>
+<footer><div class="w"><div><a class="logo" href="../index.html#accueil"><img src="../mark.png" alt="" width="28" height="28">marsā</a><p>L'intelligence client IA qui protège le revenu récurrent des SaaS B2B. Conçu et hébergé en Europe.</p></div><div><h4>Produit</h4><a href="../index.html#fonctionnement">Fonctionnement</a><a href="../index.html#fiche-compte">La fiche compte</a><a href="../offres.html">Offres</a><a href="../roi.html">Calculateur de ROI</a><a href="../blog/index.html">Blog</a></div><div><h4>Société</h4><a href="../a-propos.html">À propos</a><a href="../index.html#contact">Nous contacter</a><a href="https://www.linkedin.com/company/joinmarsa">LinkedIn</a></div><div><h4>Informations</h4><a href="../mentions-legales.html">Mentions légales</a><a href="../confidentialite.html">Confidentialité</a><a href="../dpa.html">DPA</a></div><p class="copy">© 2027 marsā. <a href="mailto:philippe@joinmarsa.com">philippe@joinmarsa.com</a></p></div></footer>
 
 <script type="application/ld+json">
 {
@@ -237,5 +146,6 @@ footer a{opacity:.85}
 }
 </script>
 
+<script>(function(){var t=document.querySelector('.top'),b=document.getElementById('mb');b.onclick=function(){b.setAttribute('aria-expanded',t.classList.toggle('open'))}})()</script>
 </body>
 </html>
